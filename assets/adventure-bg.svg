@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#e7f3ff"/><stop offset="55%" stop-color="#f8fbff"/><stop offset="100%" stop-color="#fff4c7"/>
+</linearGradient>
+<pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse">
+<circle cx="6" cy="6" r="2.2" fill="#3c72a8" opacity=".12"/>
+</pattern>
+</defs>
+<rect width="1200" height="700" fill="url(#bg)"/>
+<rect width="1200" height="700" fill="url(#dots)"/>
+<g opacity=".08" fill="none" stroke="#23334a" stroke-width="12">
+<circle cx="1050" cy="130" r="86"/><line x1="964" y1="130" x2="1136" y2="130"/>
+<circle cx="1050" cy="130" r="24"/>
+<circle cx="150" cy="555" r="72"/><line x1="78" y1="555" x2="222" y2="555"/>
+<circle cx="150" cy="555" r="21"/>
+</g>
+<g fill="#ffd43b" opacity=".22">
+<polygon points="235,100 260,140 308,143 272,174 282,220 235,198 190,220 200,174 164,143 211,140"/>
+<polygon points="900,470 916,496 947,499 924,519 930,549 900,535 872,549 878,519 855,499 885,496"/>
+</g>
+</svg>

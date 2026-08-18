@@ -1,0 +1,91 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef6ff"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="포켓몬 탐험대"><title>우리집 포켓몬 탐험대</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head><body>
+<div class="ambient"></div>
+<main class="app">
+<header class="gameHeader">
+  <div class="headerTop">
+    <div>
+      <div class="kicker">MY MONSTER ADVENTURE</div>
+      <h1>포켓몬<br><span>탐험 도감</span></h1>
+      <p>주변에서 포켓몬을 발견하고 나만의 도감을 완성해요!</p>
+    </div>
+    <div class="dexRing"><b id="caughtCount">0</b><span>GET</span></div>
+  </div>
+  <div class="missionBar"><span>오늘의 임무</span><b>새로운 포켓몬을 찾아보자!</b><i>→</i></div>
+</header>
+
+<nav class="tabs">
+<button class="tab active" data-tab="hunt"><span>◉</span>탐험</button>
+<button class="tab" data-tab="dex"><span>▦</span>도감</button>
+<button class="tab" data-tab="map"><span>⌖</span>지도</button>
+</nav>
+
+<section id="huntTab" class="tabPage">
+<section class="scannerCard">
+  <div class="scannerTitle"><span class="statusDot"></span><b>포켓몬 스캐너</b><small>CAMERA READY</small></div>
+  <div id="previewWrap" class="preview empty">
+    <img id="preview" alt="촬영 이미지">
+    <div class="scanFrame"><i></i><i></i><i></i><i></i></div>
+    <div class="emptyState">
+      <div class="radarBall"><div class="miniBall"></div><span></span></div>
+      <b>포켓몬을 찾아주세요!</b>
+      <p>인형·카드·피규어를 화면 중앙에 맞춰주세요.</p>
+    </div>
+    <div id="scanBeam" class="scanBeam hidden"></div>
+  </div>
+  <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+  <div class="buttons"><button id="cameraBtn" class="captureBtn"><span class="btnBall"></span>포켓몬 찾기</button><button id="resetBtn" class="secondary" disabled>다시</button></div>
+
+  <div id="status" class="statusPanel hidden">
+    <div class="scanOrb"><div class="orbBall"></div><div class="pulse p1"></div><div class="pulse p2"></div></div>
+    <div><b id="statusTitle">포켓몬을 분석하고 있어요…</b><span id="statusText">특징을 하나씩 확인 중이에요.</span></div>
+  </div>
+  <div id="quality" class="quality hidden"></div>
+  <div id="result" class="result hidden">
+    <div id="resultIcon" class="resultIcon">✨</div>
+    <div class="resultLabel">SCAN RESULT</div>
+    <h2 id="resultTitle"></h2>
+    <p id="resultText"></p>
+    <div id="confidence" class="confidence"></div>
+    <div id="resultActions" class="resultActions"></div>
+  </div>
+</section>
+</section>
+
+<section id="dexTab" class="tabPage hidden">
+<section class="panel">
+  <div class="sectionHead"><div><div class="kicker">MY COLLECTION</div><h2>나의 포켓몬 도감</h2></div><button id="clearDex" class="tinyBtn">초기화</button></div>
+  <div id="dexGrid" class="dex"></div>
+</section>
+</section>
+
+<section id="mapTab" class="tabPage hidden">
+<section class="panel">
+  <div class="sectionHead"><div><div class="kicker">ADVENTURE LOG</div><h2>포켓몬 발견 지도</h2></div></div>
+  <div id="map" class="map"></div><p class="mapHint">GOTCHA한 위치가 저장된 포켓몬만 표시돼요.</p>
+</section>
+</section>
+</main>
+
+<dialog id="gotcha" class="gotchaDialog">
+  <div class="gotchaBg"></div>
+  <div class="gotchaStars">✦ ✧ ✦</div>
+  <div class="bigBall"><div class="ballLine"></div><div class="ballButton"></div></div>
+  <div class="shakeDots"><span></span><span></span><span></span></div>
+  <div class="gotchaWord">GOTCHA!</div>
+  <h2 id="gotchaName"></h2><p id="gotchaLocationText">발견 위치를 확인하고 있어요…</p>
+  <button id="gotchaClose" class="captureBtn">도감에 등록하기</button>
+</dialog>
+
+<dialog id="detailDialog" class="detailDialog">
+<img id="detailImage" class="detailImage" alt=""><div class="resultLabel">DEX ENTRY</div><h2 id="detailName"></h2><p id="detailMeta"></p><div id="detailMap" class="detailMap"></div>
+<button id="detailClose" class="captureBtn">닫기</button>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script type="module" src="app.js"></script>
+</body></html>
